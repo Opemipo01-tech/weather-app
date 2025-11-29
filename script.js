@@ -23,6 +23,26 @@ async function weather(location) {
     const data = await api.json();
 
     console.log(data);
+    
+    const cleanData = simplifiedWeather(data);
+    console.log(cleanData);
+
+    return data;
 }
 
-weather("ikorodu")
+weather("ikorodu");
+
+function simplifiedWeather(data) {
+
+    const current = data.currentConditions;
+
+    const simplified = {
+        location: data.address,
+        temperature: current.temp,
+        humidity: current.humidity,
+        windspeed: current.windspeed,
+        description: current.conditions
+    };
+
+    return simplified;
+}
