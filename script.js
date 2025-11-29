@@ -15,9 +15,13 @@
 // }
 
 // weather("adamo");
+const weatherInput = document.querySelector("#location-input");
+const getWeather = document.querySelector("button");
 
-async function weather(location) {
-    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(location)}?key=M8LUY8D9VK8BV8BFKCACRX8T4`;
+async function weather() {
+
+    const tag = weatherInput.value;
+    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(tag)}?key=M8LUY8D9VK8BV8BFKCACRX8T4`;
 
     const api = await fetch(url);
     const data = await api.json();
@@ -27,10 +31,10 @@ async function weather(location) {
     const cleanData = simplifiedWeather(data);
     console.log(cleanData);
 
-    return data;
+    return cleanData;
 }
 
-weather("ikorodu");
+// weather("ikorodu");
 
 function simplifiedWeather(data) {
 
@@ -46,3 +50,11 @@ function simplifiedWeather(data) {
 
     return simplified;
 }
+
+
+getWeather.addEventListener("click",async (e) => { 
+   e.preventDefault();
+
+   const result = await weather();
+    console.log(result);
+})
