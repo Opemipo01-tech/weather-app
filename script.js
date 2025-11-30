@@ -17,6 +17,8 @@
 // weather("adamo");
 const weatherInput = document.querySelector("#location-input");
 const getWeather = document.querySelector("button");
+const appForm = document.querySelector("#weather-form");
+const weatherResult = document.querySelector("#weather-result")
 
 async function weather() {
 
@@ -26,10 +28,10 @@ async function weather() {
     const api = await fetch(url);
     const data = await api.json();
 
-    console.log(data);
+    // console.log(data);
     
     const cleanData = simplifiedWeather(data);
-    console.log(cleanData);
+    // console.log(cleanData);
 
     return cleanData;
 }
@@ -55,6 +57,58 @@ function simplifiedWeather(data) {
 getWeather.addEventListener("click",async (e) => { 
    e.preventDefault();
 
+   appForm.style.display = "none";
    const result = await weather();
+
+   const iconPath = await loadWeatherIcon(result.description);
+
+
+        weatherResult.textContent = "";
+
+        const icon = document.createElement("img");
+        icon.src = loadWeatherIcon(result.description);
+        icon.alt = result.description;
+        icon.style.width = "80px";
+        icon.style.height = "80px";
+        icon.style.display = "inline";
+
+        const location = document.createElement("p");
+        const temperature = document.createElement("p");
+        const humidity = document.createElement("p");
+        const windspeed = document.createElement("p");
+        const description = document.createElement("p");
+
+        location.textContent = `Location: ${result.location}`
+        temperature.textContent =`Temperature: ${result.temperature}°C`
+        humidity.textContent = `Humidity: ${result.humidity}%`
+        windspeed.textContent = `Windspeed: ${result.windspeed}km/h`
+        description.textContent = `Description: ${result.description}`
+
+        weatherResult.appendChild(icon);
+
+        weatherResult.appendChild(location);
+        weatherResult.appendChild(temperature);
+        weatherResult.appendChild(humidity);
+         weatherResult.appendChild(windspeed);
+         weatherResult.appendChild(description);
     console.log(result);
-})
+
+});
+
+function loadWeatherIcon(condition) {
+        let keyword = "sunny";
+
+const lowerCondition = condition.toLowerCase();
+
+if (lowerCondition.includes("cloud")) {
+    keyword = "cloudy";
+} else if (lowerCondition.includes("rain")) {
+    keyword = "rain";
+} else if (lowerCondition.includes("clear")) {
+    keyword = "sunny";
+} else if (lowerCondition.includes("storm")) {
+    keyword = "storm";
+} 
+
+return `./icons/${keyword}.png`
+}
