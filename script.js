@@ -18,7 +18,10 @@
 const weatherInput = document.querySelector("#location-input");
 const getWeather = document.querySelector("button");
 const appForm = document.querySelector("#weather-form");
-const weatherResult = document.querySelector("#weather-result")
+const weatherResult = document.querySelector("#weather-result");
+const loader = document.querySelector("h2");
+const loaderGif = document.querySelector(".loader");
+
 
 async function weather() {
 
@@ -57,10 +60,14 @@ function simplifiedWeather(data) {
 getWeather.addEventListener("click",async (e) => { 
    e.preventDefault();
 
+   loaderGif.style.display = "block";
+   loader.style.display = "block";
+
    appForm.style.display = "none";
    const result = await weather();
 
-   const iconPath = await loadWeatherIcon(result.description);
+   loaderGif.style.display = "none";
+   loader.style.display = "none";
 
 
         weatherResult.textContent = "";

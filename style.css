@@ -67,3 +67,10 @@ p{
     padding: 10px;
     border-radius: 5px;
 }
+h2{
+  display: none;
+}
+.loader{
+  display: none;
+  margin-left: 50px;
+}
